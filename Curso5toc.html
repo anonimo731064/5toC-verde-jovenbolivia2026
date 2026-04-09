@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>5to C - Plataforma</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        transition: 0.3s;
+    }
+
+    .dark {
+        background: #121212;
+        color: white;
+    }
+
+    .light {
+        background: #f5f5f5;
+        color: black;
+    }
+
+    .container {
+        padding: 20px;
+        text-align: center;
+    }
+
+    input {
+        padding: 10px;
+        margin: 5px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #007bff;
+        color: white;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Stories estilo Instagram */
+    .stories {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .story {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #ff00cc, #3333ff);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 12px;
+        text-align: center;
+        padding: 5px;
+    }
+
+    .card {
+        margin: 10px auto;
+        padding: 15px;
+        border-radius: 15px;
+        width: 250px;
+        background: rgba(0,0,0,0.1);
+    }
+
+    .config {
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body class="light">
+
+<div class="container" id="login">
+    <h2>Ingreso 5to C</h2>
+    <input type="number" id="numero" placeholder="Número (1-7)">
+    <input type="password" id="password" placeholder="Contraseña">
+    <br>
+    <button onclick="login()">Entrar</button>
+</div>
+
+<div class="container hidden" id="app">
+    <h2>Bienvenido</h2>
+
+    <div class="stories" id="topStudents"></div>
+
+    <div id="infoAlumno"></div>
+
+    <div class="config">
+        <h3>Configuración</h3>
+        <button onclick="toggleTheme()">Modo Claro/Oscuro</button>
+        <br><br>
+        <button onclick="logout()">Cerrar sesión</button>
+    </div>
+</div>
+
+<script>
+const alumnos = [
+    {num:1, nombre:"Thiago Fortunatty", pass:"2001", promedio:98},
+    {num:2, nombre:"Salas Matias", pass:"2002", promedio:96},
+    {num:3, nombre:"Soto Montserrat", pass:"2003", promedio:93},
+    {num:4, nombre:"Duran Luciana", pass:"2004", promedio:85},
+    {num:5, nombre:"Salvatierra Genesis", pass:"2005", promedio:84},
+    {num:6, nombre:"Moreno Fernanda", pass:"2006", promedio:80},
+    {num:7, nombre:"Aruquipa Brithney", pass:"2007", promedio:79}
+];
+
+let alumnoActual = null;
+
+function login() {
+    const num = parseInt(document.getElementById("numero").value);
+    const pass = document.getElementById("password").value;
+
+    const alumno = alumnos.find(a => a.num === num && a.pass === pass);
+
+    if(alumno){
+        alumnoActual = alumno;
+        document.getElementById("login").classList.add("hidden");
+        document.getElementById("app").classList.remove("hidden");
+        cargarDatos();
+    } else {
+        alert("Datos incorrectos");
+    }
+}
+
+function cargarDatos(){
+    // Mostrar info alumno
+    document.getElementById("infoAlumno").innerHTML = `
+        <div class="card">
+            <h3>${alumnoActual.nombre}</h3>
+            <p>Promedio: ${alumnoActual.promedio}</p>
+        </div>
+    `;
+
+    // Top 4 estudiantes
+    const top = [...alumnos].sort((a,b)=>b.promedio-a.promedio).slice(0,4);
+
+    document.getElementById("topStudents").innerHTML = top.map(a => `
+        <div class="story">
+            ${a.nombre}<br>${a.promedio}
+        </div>
+    `).join("");
+}
+
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+    document.body.classList.toggle("light");
+}
+
+function logout(){
+    alumnoActual = null;
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
